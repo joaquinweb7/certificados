@@ -1,0 +1,105 @@
+/* =========================================================
+   MODERN THEME OVERRIDES
+   ========================================================= */
+
+/* 1. Global Typography */
+body {
+    font-family: 'Inter', sans-serif !important;
+    -webkit-font-smoothing: antialiased;
+    -moz-osx-font-smoothing: grayscale;
+}
+
+/* 2. Glassmorphism & Soft Shadows for Cards */
+.widget-content-area, .card {
+    border: none !important;
+    border-radius: 12px !important;
+    box-shadow: 0 4px 20px rgba(0, 0, 0, 0.05) !important;
+    transition: box-shadow 0.3s ease, transform 0.3s ease;
+}
+
+/* Slight lift on hover for interactive cards */
+.widget-content-area.interactive:hover, .card.interactive:hover {
+    box-shadow: 0 10px 30px rgba(0, 0, 0, 0.08) !important;
+    transform: translateY(-2px);
+}
+
+/* 3. Smooth Inputs and Form Controls */
+.form-control, .form-select, .dataTable-input {
+    border-radius: 8px !important;
+    border: 1px solid #e2e8f0 !important;
+    padding: 0.6rem 1rem !important;
+    transition: border-color 0.2s ease, box-shadow 0.2s ease;
+}
+
+.form-control:focus, .form-select:focus, .dataTable-input:focus {
+    border-color: #6366f1 !important;
+    box-shadow: 0 0 0 4px rgba(99, 102, 241, 0.1) !important;
+}
+
+/* 4. Buttons with Micro-interactions */
+.btn {
+    border-radius: 8px !important;
+    font-weight: 600 !important;
+    letter-spacing: 0.3px;
+    padding: 0.5rem 1.25rem !important;
+    transition: all 0.2s ease !important;
+    border: none !important;
+}
+
+.btn-primary {
+    background: linear-gradient(135deg, #6366f1 0%, #4f46e5 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3) !important;
+}
+
+.btn-primary:hover {
+    background: linear-gradient(135deg, #4f46e5 0%, #4338ca 100%) !important;
+    box-shadow: 0 6px 16px rgba(99, 102, 241, 0.4) !important;
+    transform: translateY(-1px);
+}
+
+.btn-danger {
+    background: linear-gradient(135deg, #ef4444 0%, #dc2626 100%) !important;
+    color: #fff !important;
+    box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3) !important;
+}
+
+.btn-danger:hover {
+    background: linear-gradient(135deg, #dc2626 0%, #b91c1c 100%) !important;
+    box-shadow: 0 6px 16px rgba(239, 68, 68, 0.4) !important;
+    transform: translateY(-1px);
+}
+
+/* 5. DataTables Modernization */
+.table > :not(caption) > * > * {
+    padding: 1rem !important;
+    border-bottom-color: #f1f5f9 !important;
+}
+
+.table > thead > tr > th {
+    font-weight: 700 !important;
+    text-transform: uppercase;
+    font-size: 0.75rem;
+    letter-spacing: 0.5px;
+    color: #64748b !important;
+    border-bottom: 2px solid #e2e8f0 !important;
+}
+
+/* 6. Top Navbar and Sidebar improvements */
+.header-container {
+    box-shadow: 0 1px 3px rgba(0, 0, 0, 0.05) !important;
+}
+
+.sidebar-wrapper {
+    box-shadow: 2px 0 10px rgba(0, 0, 0, 0.03) !important;
+}
+
+/* 7. Subtle Fade-In Animation for Main Content */
+@keyframes fadeInSoft {
+    from { opacity: 0; transform: translateY(10px); }
+    to { opacity: 1; transform: translateY(0); }
+}
+
+.main-content {
+    animation: fadeInSoft 0.4s cubic-bezier(0.16, 1, 0.3, 1) forwards;
+}

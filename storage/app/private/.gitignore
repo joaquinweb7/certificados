@@ -1,0 +1,11 @@
+# Ignorar todo
+*
+
+# No ignorar este archivo
+!.gitignore
+!verificar/
+!verificar/carnets/
+!verificar/carnets/plantilla_carnets.xlsx
+
+!verificar/certificados/
+!verificar/certificados/lista.csv

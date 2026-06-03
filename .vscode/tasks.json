@@ -1,0 +1,47 @@
+{
+    "version": "2.0.0",
+    "tasks": [
+        {
+            "label": "Iniciar Laravel y Vite",
+            "type": "shell",
+            "command": "php artisan serve & npm run dev",
+            "problemMatcher": [],
+            "runOptions": { "runOn": "folderOpen" },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Abrir Edge Localhost",
+            "type": "shell",
+            "command": "start msedge http://localhost:8000",
+            "problemMatcher": [],
+            "runOptions": { "runOn": "folderOpen" },
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Clean Cache Laravel",
+            "type": "shell",
+            "command": "php artisan cache:clear && php artisan config:clear && php artisan route:clear && php artisan view:clear && php artisan clear-compiled",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        },
+        {
+            "label": "Fresh Migrates and Seeds",
+            "type": "shell",
+            "command": "php artisan migrate:fresh && php artisan db:seed",
+            "problemMatcher": [],
+            "group": {
+                "kind": "build",
+                "isDefault": true
+            }
+        }
+    ]
+}
