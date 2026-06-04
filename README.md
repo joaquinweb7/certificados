@@ -2,57 +2,39 @@
 
 Sistema automatizado de emisión de certificados PDF masivos con motor de plantillas Drag & Drop.
 
-## 📦 Instrucciones de Portabilidad / Instalación
+## 🐳 Instrucciones de Portabilidad (Docker / Laravel Sail)
 
-Este proyecto se ha configurado para ser portable **conservando los datos de producción y diseños**. Sigue estos pasos para instalarlo en una nueva computadora:
+Este proyecto está **Dockerizado**. Puedes levantarlo en cualquier computadora sin instalar PHP ni MySQL manualmente.
 
 ### 1. Requisitos Previos
-- PHP >= 8.1
-- Composer
-- Node.js y NPM
-- MySQL / MariaDB (ej. XAMPP, Laragon)
+- Docker Desktop instalado y corriendo.
+- (En Windows) WSL2 habilitado.
 
-### 2. Clonar el repositorio
+### 2. Clonar y Preparar
 ```bash
 git clone https://github.com/joaquinweb7/certificados.git
 cd certificados
+cp .env.example .env
 ```
+*(Copia manualmente `storage/app/public` si necesitas restaurar diseños).*
 
-### 3. Instalar dependencias
+### 3. Instalar Dependencias Iniciales
+Si no tienes PHP local, usa este contenedor temporal:
 ```bash
-composer install
-npm install
-npm run build
+docker run --rm -u "$(id -u):$(id -g)" -v "$(pwd):/var/www/html" -w /var/www/html laravelsail/php84-composer:latest composer install --ignore-platform-reqs
 ```
 
-### 4. Configurar el Entorno (`.env`)
-- Copia el archivo de ejemplo y renómbralo:
-  ```bash
-  cp .env.example .env
-  ```
-- Abre el `.env` e ingresa los datos de conexión a tu nueva base de datos MySQL local:
-  ```env
-  DB_DATABASE=itecnoba_certificados
-  DB_USERNAME=root
-  DB_PASSWORD=
-  ```
-- Genera la llave de la aplicación:
-  ```bash
-  php artisan key:generate
-  ```
-
-### 5. Restaurar Base de Datos y Archivos (IMPORTANTE)
-**NO EJECUTES** `php artisan migrate:fresh --seed` porque perderás los datos reales.
-1. Crea la base de datos `itecnoba_certificados` vacía en tu MySQL.
-2. Importa el archivo `database_backup.sql` que se encuentra en la raíz del proyecto.
-3. Copia manualmente tu carpeta antigua de `storage/app/public` (y cualquier otra de `storage/app/private` si es necesario) al nuevo proyecto para conservar los recursos ignorados por Git.
-
-### 6. Iniciar el Servidor
-Crea el enlace simbólico:
+### 4. Levantar el Proyecto
+Levanta el ecosistema (esto importará el archivo `database_backup.sql` automáticamente la primera vez):
 ```bash
-php artisan storage:link
+./vendor/bin/sail up -d
 ```
-Levanta el servidor:
+Genera la llave y compila:
 ```bash
-php artisan serve --port=8002
+./vendor/bin/sail artisan key:generate
+./vendor/bin/sail artisan storage:link
+./vendor/bin/sail npm install
+./vendor/bin/sail npm run build
 ```
+
+**¡Listo!** El sistema estará disponible en `http://localhost:8002`.
